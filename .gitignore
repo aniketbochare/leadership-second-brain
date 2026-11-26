@@ -1,0 +1,29 @@
+# ==============================================================================
+# CLEAN-ROOM ISOLATION — NEVER COMMIT EMPLOYER OR PERSONAL SENSITIVE DATA
+# ==============================================================================
+
+# Local job-specific context overlay (org charts, stack, OKRs, 1:1s, ADRs)
+work-context/
+work-context.*
+!work-context.example/
+!work-context.example/**
+
+# Private local blocklist of employer terms used by scripts/audit-portability.sh
+.portability-blocklist
+
+# Secrets, tokens, local env & MCP credentials
+.env
+.env.*
+*.local
+*.secret
+*.pem
+*.key
+adapters/local/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/

@@ -1,0 +1,19 @@
+name: Clean-Room Portability Audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run portability & IP-hygiene audit
+        run: |
+          chmod +x scripts/audit-portability.sh
+          ./scripts/audit-portability.sh
